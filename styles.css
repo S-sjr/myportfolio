@@ -1,0 +1,634 @@
+/* 全局样式重置和基础设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 基础字体和颜色设置 */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #000000; /* 黑色背景 */
+    color: #ffffff; /* 白色文字 */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 透明导航栏样式 */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* 半透明黑色背景 */
+    backdrop-filter: blur(10px); /* 背景模糊效果 */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* 细边框 */
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+/* 网站Logo样式 */
+.nav-logo a {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 导航菜单样式 */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: #ffffff;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+/* 首页样式 */
+.homepage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                      url('./asset/img/canyon-9765223_1920.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    margin-top: 60px; /* 向下移动整个内容区域 */
+}
+
+/* 标题分组样式 */
+.title-group {
+    margin-bottom: 60px; /* 增加与按钮的距离 */
+}
+
+.site-title {
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.site-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 0; /* 移除底部边距，由分组容器控制 */
+    opacity: 0.9;
+}
+
+/* 主要按钮样式 */
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px 15px 30px;
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    text-decoration: none;
+    font-size: 16px; /* 加大字号 */
+    font-weight: 400; /* 不使用粗体 */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.cta-button::after {
+    content: '→';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.cta-button:hover::after {
+    transform: translateY(-50%) translateX(5px);
+}
+
+/* 页面标题样式 */
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    padding-top: 100px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 60px;
+}
+
+/* 作品集页面样式 */
+.portfolio-page {
+    padding: 100px 0 80px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 统一列宽为300px，确保整齐排列 */
+    grid-auto-flow: dense; /* 启用密集填充 */
+    gap: 15px; /* 统一间距 */
+    margin-top: 40px;
+    padding: 0 20px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.portfolio-item {
+    background-color: #0f0f0f; /* 稍微深一点的背景色 */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* 减小边框透明度，更简洁 */
+    border-radius: 8px; /* 减小圆角，更紧凑 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+    /* 统一所有项目的宽高比 */
+    aspect-ratio: 4/3; /* 统一使用4:3比例，确保所有边框大小一致 */
+    grid-column: span 1; /* 统一列跨度，确保整齐排列 */
+}
+
+.portfolio-item {
+    cursor: pointer; /* 添加手型光标，提示可点击 */
+    position: relative;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-1px); /* 进一步减小悬停移动距离 */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05); /* 减弱阴影效果 */
+    border-color: rgba(255, 255, 255, 0.12); /* 减弱边框变亮效果 */
+    z-index: 10; /* 确保悬停时在其他元素之上 */
+}
+
+.portfolio-image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000; /* 纯黑背景，确保图片色彩准确 */
+    position: relative;
+    padding: 6px; /* 减小内边距，让图片更贴近边框 */
+}
+
+.portfolio-image::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(255, 255, 255, 0.05); /* 减弱遮罩层效果，更简洁 */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    border-radius: 4px; /* 减小圆角，更紧凑 */
+}
+
+.portfolio-item:hover .portfolio-image::before {
+    opacity: 0.2; /* 减弱悬停遮罩效果 */
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 改回contain，确保图片完整显示不被裁剪 */
+    transition: all 0.3s ease; /* 缩短过渡时间，更灵敏 */
+    border-radius: 4px; /* 减小圆角，更紧凑 */
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05); /* 适当增加放大比例，让缩放效果更明显 */
+    filter: brightness(1.08) contrast(1.08); /* 适当增强亮度和对比度效果 */
+}
+
+/* 移除放大镜图标效果，保持简洁设计 */
+
+.portfolio-info {
+    padding: 20px;
+}
+
+.portfolio-info h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.portfolio-info p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+/* 关于页面样式 */
+.about-page {
+    padding: 100px 0 80px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 60px;
+}
+
+.about-image {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+}
+
+.about-image img {
+    width: auto; /* 自动宽度，保持图片原始比例 */
+    max-width: 90%; /* 缩小图片宽度，留出更多边框空间 */
+    height: 360px; /* 适当缩小高度，保持4:3比例 */
+    object-fit: cover; /* 允许裁切，确保图片填充容器 */
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px; /* 添加圆角，增强美观性 */
+    transition: all 0.3s ease; /* 添加过渡效果 */
+}
+
+.about-image img:hover {
+    transform: scale(1.02); /* 悬停时轻微放大 */
+    filter: brightness(1.05); /* 悬停时轻微提亮 */
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-text h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 30px 0 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.expertise-list {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.expertise-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    padding-left: 20px;
+}
+
+.expertise-list li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: #ffffff;
+    font-size: 0.8rem;
+}
+
+/* 联系页面样式 */
+.contact-page {
+    padding: 100px 0 80px;
+    min-height: calc(100vh - 180px); /* 确保页面有足够高度 */
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                      url('./asset/img/iran-6888574_1920.jpg'); /* 添加背景图片和半透明遮罩 */
+    background-size: cover; /* 保持图片比例不变，适当裁剪 */
+    background-position: center; /* 图片居中显示 */
+    background-attachment: fixed; /* 背景固定，滚动时产生视差效果 */
+}
+
+/* 简化联系信息样式 */
+.simple-contact-info {
+    max-width: 600px;
+    margin: 0 auto; /* 移除顶部边距，由flex布局控制居中 */
+    text-align: left; /* 改为左对齐 */
+}
+
+.contact-item {
+    margin-bottom: 40px;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.contact-item h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.contact-item p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 联系说明文字 */
+.contact-description {
+    margin-top: 60px;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-description h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-description p {
+    opacity: 0.9;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+/* 大图预览模态框样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* 更深的不透明背景 */
+    display: none; /* 默认隐藏 */
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; /* 确保在最上层 */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 95vw;
+    max-height: 95vh;
+    background: #000000;
+    border: none; /* 移除边框，让图片更突出 */
+    border-radius: 0; /* 移除圆角，最大化显示区域 */
+    overflow: hidden;
+    box-shadow: none; /* 移除阴影，保持简洁 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+.modal-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 竖构图图片的特殊样式 */
+.modal-image.portrait {
+    max-width: auto;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+} /* 居中显示 */
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-prev {
+    left: 30px;
+}
+
+.modal-next {
+    right: 30px;
+}
+
+.modal-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.modal-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    opacity: 1; /* 默认显示标题 */
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+/* 标题在鼠标悬停时保持显示，不需要隐藏 */
+.modal-content:hover .modal-caption {
+    opacity: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: 20px;
+    }
+    
+    .site-title {
+        font-size: 2.5rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .social-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+    }
+    
+    .nav-menu {
+        margin-top: 15px;
+        gap: 15px;
+    }
+    
+    .site-title {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+}
