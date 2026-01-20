@@ -578,57 +578,252 @@ body {
     opacity: 1;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-    .nav-menu {
-        gap: 20px;
-    }
-    
-    .site-title {
-        font-size: 2.5rem;
-    }
-    
-    .page-title {
-        font-size: 2rem;
+/* 响应式设计 - 基础设置 */
+/* 移动端菜单按钮 */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* 响应式设计 - 大屏幕 (PC端) */
+@media (min-width: 1200px) {
+    .nav-container {
+        max-width: 1140px;
     }
     
     .portfolio-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .about-content {
+        grid-template-columns: 350px 1fr;
+        gap: 80px;
+    }
+}
+
+/* 响应式设计 - 中屏幕 (iPad端) */
+@media (max-width: 1199px) and (min-width: 769px) {
+    .nav-container {
+        max-width: 960px;
+    }
+    
+    .site-title {
+        font-size: 3.5rem;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .about-content {
+        grid-template-columns: 280px 1fr;
+        gap: 60px;
+    }
+    
+    .about-image img {
+        height: 320px;
+    }
+}
+
+/* 响应式设计 - 小屏幕 (iPad竖屏/手机横屏) */
+@media (max-width: 768px) {
+    .nav-container {
+        max-width: 720px;
+    }
+    
+    /* 显示移动端菜单按钮 */
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    /* 默认隐藏导航菜单 */
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+    
+    /* 菜单显示状态 */
+    .nav-menu.active {
+        transform: translateY(0);
+    }
+    
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+    
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 12px 0;
+    }
+    
+    .site-title {
+        font-size: 2.8rem;
+    }
+    
+    .site-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .page-title {
+        font-size: 2.2rem;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
     
     .about-content {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 50px;
     }
     
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
+    .about-image {
+        justify-content: center;
     }
     
-    .social-links {
-        flex-direction: column;
-        gap: 10px;
+    .about-image img {
+        max-width: 80%;
+        height: auto;
+        max-height: 300px;
+    }
+    
+    .contact-page {
+        padding: 80px 0 60px;
+    }
+    
+    .simple-contact-info {
+        max-width: 90%;
     }
 }
 
+/* 响应式设计 - 超小屏幕 (手机端) */
 @media (max-width: 480px) {
     .nav-container {
-        flex-direction: column;
-        height: auto;
-        padding: 15px 20px;
+        max-width: 100%;
+        padding: 0 15px;
     }
     
-    .nav-menu {
-        margin-top: 15px;
-        gap: 15px;
+    .nav-logo a {
+        font-size: 20px;
     }
     
     .site-title {
         font-size: 2rem;
+        letter-spacing: 2px;
     }
     
-    .container {
+    .site-subtitle {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .cta-button {
+        padding: 12px 30px 12px 20px;
+        font-size: 14px;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+        padding-top: 80px;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+        margin-bottom: 40px;
+    }
+    
+    .portfolio-page {
+        padding: 80px 0 60px;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
         padding: 0 15px;
+    }
+    
+    .portfolio-item {
+        aspect-ratio: 3/2;
+    }
+    
+    .about-page {
+        padding: 80px 0 60px;
+    }
+    
+    .about-content {
+        gap: 40px;
+        padding: 0 15px;
+    }
+    
+    .about-image img {
+        max-width: 90%;
+        max-height: 250px;
+    }
+    
+    .about-text h2 {
+        font-size: 1.6rem;
+    }
+    
+    .about-text h3 {
+        font-size: 1.2rem;
+    }
+    
+    .contact-item h3 {
+        font-size: 1.2rem;
+    }
+    
+    .contact-item p {
+        font-size: 1rem;
+    }
+    
+    .modal-nav {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .modal-prev {
+        left: 15px;
+    }
+    
+    .modal-next {
+        right: 15px;
+    }
+}
+
+/* 响应式设计 - 极小屏幕 (小手机) */
+@media (max-width: 360px) {
+    .site-title {
+        font-size: 1.8rem;
+    }
+    
+    .page-title {
+        font-size: 1.6rem;
+    }
+    
+    .nav-logo a {
+        font-size: 18px;
     }
 }

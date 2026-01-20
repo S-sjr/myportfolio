@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // 初始化导航栏滚动效果
     initNavbarScroll();
     
+    // 初始化移动端菜单
+    initMobileMenu();
+    
     // 初始化页面滚动动画
     initScrollAnimations();
 });
@@ -115,6 +118,11 @@ function initImageModal() {
     const modalPrev = document.getElementById('modalPrev');
     const modalNext = document.getElementById('modalNext');
     
+    // 检查必要元素是否存在
+    if (!modal || !modalImage || !modalCaption || portfolioItems.length === 0) {
+        return; // 如果元素不存在，直接返回
+    }
+    
     let currentIndex = 0;
     let images = [];
     
@@ -222,20 +230,28 @@ function initImageModal() {
     }
     
     // 事件监听器
-    modalClose.addEventListener('click', closeModal);
-    modalPrev.addEventListener('click', showPrev);
-    modalNext.addEventListener('click', showNext);
+    if (modalClose) {
+        modalClose.addEventListener('click', closeModal);
+    }
+    if (modalPrev) {
+        modalPrev.addEventListener('click', showPrev);
+    }
+    if (modalNext) {
+        modalNext.addEventListener('click', showNext);
+    }
     
     // 点击模态框背景关闭
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            closeModal();
-        }
-    });
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    }
     
     // 键盘导航支持
     document.addEventListener('keydown', function(e) {
-        if (modal.classList.contains('active')) {
+        if (modal && modal.classList.contains('active')) {
             switch(e.key) {
                 case 'Escape':
                     closeModal();
@@ -251,9 +267,60 @@ function initImageModal() {
     });
     
     // 阻止模态框内容点击事件冒泡
-    modal.querySelector('.modal-content').addEventListener('click', function(e) {
-        e.stopPropagation();
-    });
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) {
+        modalContent.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+}
+
+// 移动端菜单初始化函数
+function initMobileMenu() {
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            
+            // 更改菜单按钮图标
+            if (navMenu.classList.contains('active')) {
+                mobileMenuBtn.textContent = '×';
+            } else {
+                mobileMenuBtn.textContent = '☰';
+            }
+        });
+        
+        // 点击导航链接后关闭菜单
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.textContent = '☰';
+                }
+            });
+        });
+        
+        // 点击页面其他地方关闭菜单
+        document.addEventListener('click', function(e) {
+            if (!mobileMenuBtn.contains(e.target) && !navMenu.contains(e.target)) {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.textContent = '☰';
+                }
+            }
+        });
+        
+        // 窗口大小改变时关闭菜单
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            }
+        });
+    }
 }
 
 // 页面加载完成后的初始化
